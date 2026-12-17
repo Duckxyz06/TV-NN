@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#220833">
+  <meta name="description" content="441 flashcard Từ vựng học tiếng Anh. Ôn tập trắc nghiệm và Review bằng tiếng Việt, tiếng Anh hoặc song ngữ.">
+  <title>Từ vựng học · Flashcards</title>
+  <link rel="icon" href="assets/lotus.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/deck.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V21l-6-4-6 4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M20 7H5m5-5L5 7l5 5m-6 5h15m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5m-5-5h10a5 5 0 1 1 0 10h-2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c0 5.6 4.4 10 10 10-5.6 0-10 4.4-10 10 0-5.6-4.4-10-10-10 5.6 0 10-4.4 10-10Z"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/lotus.svg" alt="" width="40" height="40">
+      <div><strong>TỪ VỰNG HỌC</strong><span>ENGLISH LEXICOLOGY</span></div>
+    </div>
+    <div class="languages" id="languages" role="group" aria-label="Ngôn ngữ">
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+      <button type="button" data-lang="bi">EN / VI</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="artwork" aria-hidden="true">
+        <img src="assets/pavilion.svg" alt="" width="650" height="600" fetchpriority="high">
+      </div>
+      <div class="intro-text">
+        <p class="eyebrow"><svg><use href="#i-spark"/></svg><span data-label="midterm">ÔN TẬP GIỮA KỲ</span></p>
+        <h1 id="page-title"><span data-label="title">Từ vựng học</span><em>Flashcards</em></h1>
+        <div class="intro-line"><span></span><img src="assets/lotus.svg" alt="" width="23" height="19"><span></span></div>
+        <p class="intro-note" data-label="intro">441 thẻ ôn tập · 10 chủ đề</p>
+      </div>
+    </section>
+
+    <section class="study" aria-labelledby="study-title">
+      <div class="study-heading">
+        <div>
+          <p class="eyebrow" data-label="collection">BỘ THẺ</p>
+          <h2 id="study-title" data-label="studyTitle">Góc ôn tập</h2>
+        </div>
+        <button type="button" id="review-only" class="saved-pill" aria-pressed="false">
+          <svg><use href="#i-bookmark"/></svg><span data-label="saved">Xem lại</span><b id="saved-count">0</b>
+        </button>
+      </div>
+      <div class="deck-tabs" id="decks" role="group" aria-label="Bộ thẻ">
+        <button type="button" data-deck="all"><svg><use href="#i-layers"/></svg><span data-label="all">Tất cả</span><b>441</b></button>
+        <button type="button" data-deck="mc"><span data-label="mc">Trắc nghiệm</span><b>220</b></button>
+        <button type="button" data-deck="review"><span data-label="review">Review</span><b>221</b></button>
+      </div>
+      <div class="study-meta">
+        <label class="topic"><span class="sr-only" data-label="topic">Chủ đề</span><select id="topic"></select><svg><use href="#i-down"/></svg></label>
+        <span class="counter" id="counter"></span>
+      </div>
+      <progress id="position" max="441" value="1" aria-label="Vị trí thẻ"></progress>
+
+      <div class="stack" id="stack">
+        <div class="card" id="card">
+          <div class="card-inner" id="card-inner">
+            <article class="face front" id="front">
+              <div class="face-header"><span data-label="question">CÂU HỎI</span><img src="assets/lotus.svg" alt="" width="27" height="27"></div>
+              <div class="face-content" id="front-content"></div>
+              <div class="face-footer"><span class="face-num" id="front-num"></span><button type="button" class="inner-flip" data-flip><span data-label="reveal">Xem đáp án</span><svg><use href="#i-flip"/></svg></button></div>
+            </article>
+            <article class="face back" id="back" inert aria-hidden="true">
+              <div class="face-header"><span data-label="answer">ĐÁP ÁN</span><img src="assets/lotus.svg" alt="" width="27" height="27"></div>
+              <div class="face-content" id="back-content"></div>
+              <div class="face-footer"><span class="face-num" id="back-num"></span><button type="button" class="inner-flip" data-flip><span data-label="seeQuestion">Xem câu hỏi</span><svg><use href="#i-flip"/></svg></button></div>
+            </article>
+          </div>
+          <span class="swipe-tag" id="swipe-tag" aria-hidden="true"></span>
+        </div>
+        <div class="empty" id="empty" hidden>
+          <img src="assets/lotus.svg" alt="" width="68" height="68">
+          <h3 id="empty-title"></h3>
+          <p id="empty-copy"></p>
+          <button type="button" id="empty-action" class="primary"></button>
+        </div>
+      </div>
+
+      <div class="study-actions" id="study-actions">
+        <button type="button" id="back-one" class="round nav-button"><svg><use href="#i-left"/></svg></button>
+        <button type="button" id="again" class="action again"><svg><use href="#i-bookmark"/></svg><span data-label="markReview">Ôn lại</span></button>
+        <button type="button" id="flip" class="round flip"><svg><use href="#i-flip"/></svg></button>
+        <button type="button" id="known" class="action known"><svg><use href="#i-check"/></svg><span data-label="known">Đã nhớ</span></button>
+        <button type="button" id="next-one" class="round nav-button"><svg><use href="#i-right"/></svg></button>
+      </div>
+      <div class="study-footer">
+        <span data-label="gesture">Vuốt trái để ôn lại · vuốt phải nếu đã nhớ</span>
+        <button type="button" id="undo" disabled><svg><use href="#i-undo"/></svg><span data-label="undo">Hoàn tác</span></button>
+      </div>
+      <p class="sr-only" id="announcement" aria-live="polite"></p>
+      <noscript>Trang cần bật JavaScript để mở flashcard.</noscript>
+    </section>
+  </main>
+</body>
+</html>
